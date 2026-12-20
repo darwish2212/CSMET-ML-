@@ -1,0 +1,8 @@
+{
+  "mae": 5.87,
+  "rmse": 7.26,
+  "r2": 0.654,
+  "training_rows": 1440,
+  "testing_rows": 360,
+  "dataset_type": "Synthetic demonstration dataset"
+}

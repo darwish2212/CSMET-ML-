@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPredict | Student Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>Edu<span class="brand-light">Predict</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+    <a class="nav-item" href="#predictor"><span>✳</span> Performance Predictor</a>
+    <div class="sidebar-bottom"><div class="avatar">ML</div><div><b>ML Project</b><small>Student Analytics</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">STUDENT ANALYTICS</span><h1>Performance Overview</h1></div><div class="top-right"><span class="status-dot"></span> Model API connected</div></header>
+    <section class="welcome">
+      <div><p class="eyebrow light">MACHINE LEARNING DASHBOARD</p><h2>Understand performance.<br><em>Improve outcomes.</em></h2><p class="welcome-copy">Estimate a student's potential exam score using learning and engagement indicators.</p><a class="primary-btn" href="#predictor">Start prediction <span>→</span></a></div>
+      <div class="welcome-art"><div class="art-circle"></div><div class="art-card"><span class="art-icon">↗</span><small>LEARNING INSIGHT</small><strong>Data to<br>decisions.</strong><div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="floating-chip">✦ Predictive AI</div></div>
+    </section>
+
+    <section class="section-head"><div><span class="eyebrow">MODEL SNAPSHOT</span><h3>At a glance</h3></div><span class="muted">Live model information</span></section>
+    <section class="stat-grid">
+      <article class="stat-card"><div class="stat-top"><span>Algorithm</span><span class="stat-icon purple">⌘</span></div><strong class="algorithm">Random Forest</strong><small>Regression model</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Mean Absolute Error</span><span class="stat-icon orange">↔</span></div><strong id="mae">—</strong><small>Average error in score points</small></article>
+      <article class="stat-card"><div class="stat-top"><span>R² Score</span><span class="stat-icon green">◉</span></div><strong id="r2">—</strong><small>Model fit on test data</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Training samples</span><span class="stat-icon blue">▤</span></div><strong id="samples">—</strong><small>Synthetic demonstration records</small></article>
+    </section>
+
+    <section class="predict-section" id="predictor">
+      <div class="section-head"><div><span class="eyebrow">PREDICTION TOOL</span><h3>Student performance predictor</h3><p class="muted">Enter the student's details to estimate their exam score.</p></div><span class="pill">● Ready to predict</span></div>
+      <div class="predict-layout">
+        <form id="prediction-form" class="form-card">
+          <div class="form-title"><span class="step">01</span><div><b>Learning indicators</b><small>Provide the student's current learning data</small></div></div>
+          <div class="fields">
+            <label>Daily study hours <span>Hours per day</span><input type="number" name="study_hours" min="0" max="16" step="0.5" value="3" required></label>
+            <label>Class attendance <span>Percentage</span><input type="number" name="attendance" min="0" max="100" value="85" required></label>
+            <label>Previous exam score <span>Out of 100</span><input type="number" name="previous_score" min="0" max="100" value="72" required></label>
+            <label>Assignments completed <span>Percentage</span><input type="number" name="assignments_completed" min="0" max="100" value="80" required></label>
+            <label>Average sleep <span>Hours per day</span><input type="number" name="sleep_hours" min="0" max="16" step="0.5" value="7" required></label>
+            <label>Class participation <span>Scale: 0–10</span><input type="number" name="participation" min="0" max="10" value="7" required></label>
+          </div>
+          <button class="submit-btn" type="submit"><span>Generate prediction</span><b>→</b></button>
+          <p class="form-note">ⓘ All fields are required. Values are validated by the backend.</p>
+        </form>
+        <aside class="result-card" id="result-card">
+          <div class="result-top"><span class="result-symbol">✳</span><span class="result-label">PREDICTION RESULT</span></div>
+          <div class="empty-result" id="empty-result"><div class="empty-icon">↗</div><h4>Your result will appear here</h4><p>Complete the form and generate a prediction to see the estimated score and personalized guidance.</p></div>
+          <div class="prediction-output hidden" id="prediction-output">
+            <span class="result-label">ESTIMATED EXAM SCORE</span><div class="score"><strong id="score">--</strong><span>/ 100</span></div>
+            <div class="progress"><div id="progress-fill"></div></div>
+            <span class="category" id="category">—</span>
+            <div class="advice"><b>Suggested next step</b><p id="advice"></p></div>
+            <p class="disclaimer" id="disclaimer"></p>
+          </div>
+          <div class="result-footer"><span class="status-dot"></span> Powered by Machine Learning</div>
+        </aside>
+      </div>
+    </section>
+    <footer>EduPredict <span>Machine Learning Course Project · Educational demonstration</span></footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
